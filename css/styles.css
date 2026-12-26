@@ -1,0 +1,1148 @@
+/* ==========================================================================
+   Project Thrive — shared styles
+   Blue & white theme. Mobile-first. WCAG 2.2 AA target.
+   The flyer's own colours are untouched: flyer.jpeg is shown exactly as-is.
+   ========================================================================== */
+
+:root {
+  /* --- Theme palette (blue & white) --- */
+  --color-blue-950: #04203f;
+  --color-blue-900: #062f5b;
+  --color-blue-800: #084b8f;
+  --color-blue-700: #0a5cb0;
+  --color-blue-600: #0e6bd8;
+  --color-blue-100: #e3eefb;
+  --color-blue-50: #f2f7fd;
+  --color-white: #ffffff;
+
+  /* --- Text & surfaces --- */
+  --color-ink: #13293d;          /* body text on white  (~12:1) */
+  --color-muted: #3d5a73;        /* secondary text on white (~7:1) */
+  --color-border: #b9cfe3;
+  --color-border-strong: #5b7e9e;
+
+  /* --- Feedback --- */
+  --color-error: #a1121a;
+  --color-error-bg: #fdf0f0;
+  --color-success: #0b5d2e;
+  --color-success-bg: #e9f5ee;
+  --color-warning-bg: #fdf6e3;
+  --color-warning-border: #8a6d00;
+
+  /* Visible keyboard focus indicator — amber so it stands out on both
+     white backgrounds and blue buttons/banners. */
+  --color-focus: #b25f00;
+  /* Light-amber variant used on dark-blue surfaces (hero, footer, CTA). */
+  --color-focus-on-dark: #ffcf5c;
+
+  --font-stack: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --radius: 0.75rem;
+  --radius-lg: 1.25rem;
+  --shadow-sm: 0 1px 3px rgba(6, 47, 91, 0.12);
+  --shadow-md: 0 10px 28px rgba(6, 47, 91, 0.16);
+  --container: 70rem;
+  --header-height: 4.25rem;
+}
+
+/* ------------------------------------------------------------------ Base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-stack);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-ink);
+  background: var(--color-white);
+}
+
+img {
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  color: var(--color-blue-900);
+  margin: 0 0 0.75em;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 750;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--color-blue-800);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-blue-950);
+}
+
+/* Visible, high-contrast focus for every interactive element. */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+/* On dark-blue surfaces the amber ring drops below 3:1, so switch to a
+   light-amber ring that stays clearly visible there (& on white buttons,
+   where the ring sits on the dark background around the element). */
+.hero :focus-visible,
+.page-hero :focus-visible,
+.cta-band :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.section {
+  padding-block: 3rem;
+}
+
+.section--alt {
+  background: var(--color-blue-50);
+}
+
+.section__heading {
+  max-width: 44rem;
+}
+
+.section__intro {
+  color: var(--color-muted);
+  font-size: 1.08rem;
+  max-width: 46rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Skip link — first focusable element, appears on focus. */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-blue-900);
+  color: var(--color-white);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.skip-link:focus {
+  top: 0;
+  color: var(--color-white);
+}
+
+/* ---------------------------------------------------------------- Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-height);
+  position: relative;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-blue-900);
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.brand:hover {
+  color: var(--color-blue-700);
+}
+
+.brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 auto;
+  border-radius: 0.65rem;
+  background: var(--color-blue-800);
+  color: var(--color-white);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand__sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Navigation */
+.primary-nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius);
+  color: var(--color-blue-900);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  background: var(--color-blue-100);
+  color: var(--color-blue-950);
+}
+
+.nav-list a[aria-current="page"] {
+  background: var(--color-blue-800);
+  color: var(--color-white);
+}
+
+.nav-list .nav-cta a {
+  background: var(--color-blue-700);
+  color: var(--color-white);
+  padding-inline: 1.15rem;
+}
+
+.nav-list .nav-cta a:hover {
+  background: var(--color-blue-800);
+}
+
+.nav-list .nav-cta a[aria-current="page"] {
+  background: var(--color-blue-950);
+}
+
+/* Hamburger toggle — small screens only (see media query below). */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-blue-900);
+  background: var(--color-white);
+  border: 2px solid var(--color-blue-800);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background: var(--color-blue-100);
+}
+
+.nav-toggle__icon {
+  display: inline-block;
+  width: 1.25rem;
+  height: 2px;
+  background: currentColor;
+  position: relative;
+}
+
+.nav-toggle__icon::before,
+.nav-toggle__icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+}
+
+.nav-toggle__icon::before {
+  top: -6px;
+}
+
+.nav-toggle__icon::after {
+  top: 6px;
+}
+
+/* ------------------------------------------------------------------ Hero */
+/* No image of any kind in the hero — typography and colour only. */
+
+.hero {
+  background: linear-gradient(135deg, var(--color-blue-900) 0%, var(--color-blue-800) 55%, var(--color-blue-700) 100%);
+  color: var(--color-white);
+  padding-block: 3.5rem 4rem;
+}
+
+.hero h1,
+.hero h2 {
+  color: var(--color-white);
+}
+
+.hero__eyebrow {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.3rem 0.85rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero__tagline {
+  font-size: clamp(1.25rem, 3.5vw, 1.7rem);
+  font-weight: 600;
+  color: var(--color-blue-100);
+  margin-bottom: 0.75rem;
+}
+
+.hero__intro {
+  font-size: 1.1rem;
+  color: var(--color-white);
+  max-width: 44rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.page-hero {
+  background: var(--color-blue-900);
+  color: var(--color-white);
+  padding-block: 2.75rem 3.25rem;
+}
+
+.page-hero h1 {
+  color: var(--color-white);
+}
+
+.page-hero p {
+  color: var(--color-blue-100);
+  max-width: 46rem;
+  font-size: 1.08rem;
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------- Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.6rem;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn:active {
+  transform: none;
+}
+
+.btn--primary {
+  background: var(--color-blue-700);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  background: var(--color-blue-800);
+  color: var(--color-white);
+}
+
+.btn--light {
+  background: var(--color-white);
+  color: var(--color-blue-900);
+}
+
+.btn--light:hover {
+  background: var(--color-blue-100);
+  color: var(--color-blue-950);
+}
+
+.btn--outline-light {
+  background: transparent;
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.btn--outline-light:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--color-white);
+}
+
+.btn--outline {
+  background: var(--color-white);
+  color: var(--color-blue-800);
+  border-color: var(--color-blue-800);
+}
+
+.btn--outline:hover {
+  background: var(--color-blue-100);
+}
+
+.btn[disabled] {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Loading spinner (submit button). Static when reduced motion is preferred. */
+.btn__spinner {
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 2.5px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.7s linear infinite;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ----------------------------------------------------------------- Cards */
+
+.card-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 5px solid var(--color-blue-700);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+}
+
+.card p {
+  color: var(--color-muted);
+  margin-bottom: 0;
+}
+
+.card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--color-blue-100);
+  color: var(--color-blue-800);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+/* ----------------------------------------------------------------- Flyer */
+/* The flyer is displayed uncropped: natural aspect ratio, full width. */
+
+.flyer {
+  max-width: 44rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.flyer img {
+  display: block;
+  width: 100%;
+  height: auto; /* uncropped — never crop or stretch the flyer */
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  background: var(--color-white);
+}
+
+.flyer figcaption {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-size: 0.98rem;
+}
+
+.flyer__fallback {
+  padding: 3rem 1.5rem;
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-blue-50);
+  color: var(--color-muted);
+}
+
+.flyer__fallback strong {
+  display: block;
+  color: var(--color-blue-900);
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+}
+
+/* --------------------------------------------------------- Home gallery */
+/* The single gallery photo on the home page, shown at its natural ratio. */
+
+.home-gallery {
+  max-width: 56rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.home-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  background: var(--color-white);
+}
+
+.home-gallery figcaption {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-size: 0.98rem;
+}
+
+/* Remaining gallery photos: a neat 2×2 grid under the main photo. */
+.gallery-more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  max-width: 56rem;
+  margin: 1.5rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery-more-grid li {
+  margin: 0;
+}
+
+.gallery-more-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-blue-50);
+}
+
+/* First grid photo is a screenshot with white space on its right edge —
+   favour the left (the subjects) when cropping it to fill the cell. */
+.gallery-more-grid li:first-child img {
+  object-position: 20% center;
+}
+
+/* ------------------------------------------------------------- Accordion */
+
+.accordion {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+.accordion__item + .accordion__item {
+  border-top: 1px solid var(--color-border);
+}
+
+.accordion__heading {
+  margin: 0;
+}
+
+.accordion__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.1rem 1.35rem;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-align: left;
+  color: var(--color-blue-900);
+  background: var(--color-white);
+  border: 0;
+  cursor: pointer;
+}
+
+.accordion__button:hover {
+  background: var(--color-blue-50);
+}
+
+.accordion__icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--color-blue-800);
+  color: var(--color-white);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.accordion__button[aria-expanded="true"] .accordion__icon {
+  background: var(--color-blue-600);
+}
+
+.accordion__panel {
+  padding: 0 1.35rem 1.35rem;
+  color: var(--color-ink);
+}
+
+.accordion__panel p {
+  margin: 0;
+  max-width: 58ch;
+}
+
+/* Icon glyph is swapped by JS (＋ / −); keep a sensible no-JS default. */
+.accordion__button[aria-expanded="true"] .accordion__icon::before {
+  content: "−";
+}
+
+.accordion__button[aria-expanded="false"] .accordion__icon::before {
+  content: "+";
+}
+
+/* -------------------------------------------------------------- Callout */
+
+.callout {
+  border: 2px solid var(--color-warning-border);
+  border-left-width: 8px;
+  border-radius: var(--radius-lg);
+  background: var(--color-warning-bg);
+  padding: 1.4rem 1.6rem;
+}
+
+.callout h3 {
+  color: var(--color-blue-900);
+}
+
+.callout p {
+  margin-bottom: 0;
+}
+
+.cta-band {
+  background: var(--color-blue-900);
+  color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 1.75rem;
+  text-align: center;
+}
+
+.cta-band h2 {
+  color: var(--color-white);
+}
+
+.cta-band p {
+  color: var(--color-blue-100);
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+/* ------------------------------------------------------------------ Form */
+
+.form-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.form-note {
+  color: var(--color-muted);
+}
+
+/* Section headings inside the application form (Personal Information, …). */
+.form-section-heading {
+  margin: 2rem 0 1.1rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 1.2rem;
+}
+
+.form-section-heading:first-of-type {
+  margin-top: 0.5rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.required-marker {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.field {
+  margin-bottom: 1.4rem;
+}
+
+.field > label,
+.field > legend,
+.field > .group-label {
+  display: block;
+  font-weight: 700;
+  color: var(--color-blue-900);
+  margin-bottom: 0.4rem;
+  padding: 0;
+}
+
+.field__hint {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input[type="number"],
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius);
+}
+
+.field textarea {
+  min-height: auto;
+  resize: vertical;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--color-blue-700);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--color-blue-800);
+  outline: 3px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--color-error);
+  border-width: 2px;
+}
+
+/* Simple red message shown just above the label when a field needs fixing. */
+.field-error {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-error);
+}
+
+/* Radio / checkbox groups */
+fieldset.field {
+  border: 0;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  min-width: 0;
+}
+
+.choice-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.6rem;
+  margin-top: 0.35rem;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.choice input[type="radio"],
+.choice input[type="checkbox"] {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.22rem;
+  flex: 0 0 auto;
+  accent-color: var(--color-blue-800);
+  cursor: pointer;
+}
+
+.choice input:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Consent row: label text wraps beside the checkbox. */
+.consent .choice {
+  align-items: flex-start;
+}
+
+/* Two fields side-by-side on wider screens. */
+@media (min-width: 40rem) {
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .form-row .field {
+    margin-bottom: 1.4rem;
+  }
+}
+
+/* Error summary (shown at top of form after failed validation) */
+.error-summary {
+  border: 3px solid var(--color-error);
+  border-radius: var(--radius);
+  background: var(--color-error-bg);
+  padding: 1.15rem 1.4rem;
+  margin-bottom: 1.6rem;
+}
+
+.error-summary h2 {
+  font-size: 1.2rem;
+  color: var(--color-error);
+  margin-bottom: 0.5rem;
+}
+
+.error-summary ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.error-summary a {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+/* Form-level status messages (success / submission error / not open yet) */
+.form-status {
+  border-radius: var(--radius);
+  padding: 1.15rem 1.4rem;
+  margin-bottom: 1.6rem;
+  font-weight: 600;
+}
+
+.form-status p {
+  margin: 0;
+}
+
+.form-status--success {
+  border: 2px solid var(--color-success);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.form-status--error {
+  border: 2px solid var(--color-error);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.form-status--notice {
+  border: 2px solid var(--color-warning-border);
+  background: var(--color-warning-bg);
+  color: var(--color-blue-950);
+}
+
+.form-actions {
+  margin-top: 1.75rem;
+}
+
+.form-actions .btn {
+  width: 100%;
+}
+
+@media (min-width: 40rem) {
+  .form-actions .btn {
+    width: auto;
+    min-width: 13rem;
+  }
+}
+
+/* Honeypot (spam trap): off-screen, removed from tab order & AT via markup. */
+.honeypot-field {
+  position: absolute !important;
+  left: -9999px !important;
+  top: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+/* ---------------------------------------------------------------- Footer */
+
+.site-footer {
+  background: var(--color-blue-950);
+  color: var(--color-blue-100);
+  padding-block: 2.5rem 2rem;
+  margin-top: 0;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.site-footer h2 {
+  color: var(--color-white);
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.site-footer p {
+  margin: 0;
+  max-width: 36rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-nav a {
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.footer-nav a:hover {
+  color: var(--color-blue-100);
+}
+
+.footer-nav a[aria-current="page"] {
+  text-decoration: none;
+  color: var(--color-blue-100);
+  border-bottom: 3px solid var(--color-blue-600);
+}
+
+.site-footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: 1.25rem;
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------- Scroll reveal */
+/* Only hidden when JS is available (html.js added by main.js) so that
+   content stays fully visible without JavaScript. */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+}
+
+/* -------------------------------------------------- Reduced motion (all) */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn__spinner {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------- Responsive nav */
+
+@media (max-width: 47.99rem) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .primary-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    padding: 0.75rem 1rem 1.1rem;
+    display: none;
+  }
+
+  .primary-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3rem;
+  }
+
+  .nav-list a {
+    display: block;
+    padding: 0.8rem 1rem;
+    font-size: 1.08rem;
+  }
+
+  .nav-list .nav-cta a {
+    text-align: center;
+    margin-top: 0.4rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .section {
+    padding-block: 4rem;
+  }
+
+  .site-footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}

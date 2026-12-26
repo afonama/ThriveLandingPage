@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apply for the Project Thrive Inclusion Support Skills Training 2027 — a one-month virtual training on supporting persons with disabilities.">
+  <title>Apply — Project Thrive</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Project Thrive — home">
+        <span class="brand__mark" aria-hidden="true">T</span>
+        <span class="brand__text">
+          Project Thrive
+          <span class="brand__sub">Care as Infrastructure for Independence</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li class="nav-cta"><a href="apply.html" aria-current="page">Apply</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" aria-labelledby="page-heading">
+      <div class="container">
+        <h1 id="page-heading">Apply for Project Thrive</h1>
+        <p>
+          Inclusion Support Skills Training — 2027 application. Please read the
+          <a href="about.html" style="color: #ffffff;">eligibility criteria</a>
+          before applying.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="form-heading">
+      <div class="container">
+        <div class="form-card reveal">
+          <h2 id="form-heading">Inclusion Support Skills Training – 2027 Application</h2>
+
+          <!-- Shown by JavaScript while the Google Sheets endpoint is still a placeholder. -->
+          <div class="form-status form-status--notice" id="not-open-notice" role="status" hidden>
+            <p><strong>Applications are not open yet.</strong> Please check back soon — this form will be ready to receive applications shortly.</p>
+          </div>
+
+          <!-- Validation error summary: populated and focused by JavaScript on submit. -->
+          <div class="error-summary" id="error-summary" tabindex="-1" hidden>
+            <h2 id="error-summary-title">Please fix the following</h2>
+            <ul id="error-summary-list"></ul>
+          </div>
+
+          <!-- Submission status (success / error): announced via this live region. -->
+          <div class="form-status" id="form-status" role="status" aria-live="polite" hidden>
+            <p id="form-status-text"></p>
+          </div>
+
+          <form id="apply-form" method="post" action="#" novalidate>
+            <p class="form-note">Fields marked <span class="required-marker" aria-hidden="true">*</span> are required.</p>
+
+            <!-- Honeypot spam trap: hidden from people, tab order and assistive tech. -->
+            <div class="honeypot-field" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <h3 class="form-section-heading">Personal Information</h3>
+
+            <div class="field">
+              <p class="field-error" id="fullName-error" hidden></p>
+              <label for="fullName">1. What is your full name? <span class="required-marker" aria-hidden="true">*</span></label>
+              <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+            </div>
+
+            <div class="field">
+              <p class="field-error" id="phone-error" hidden></p>
+              <label for="phone">2. What is your active phone number (preferably WhatsApp)? <span class="required-marker" aria-hidden="true">*</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="phone-hint" required>
+              <p class="field__hint" id="phone-hint">Include your country code, for example +234&nbsp;800&nbsp;000&nbsp;0000.</p>
+            </div>
+
+            <div class="field">
+              <p class="field-error" id="email-error" hidden></p>
+              <label for="email">3. What is your email address? <span class="required-marker" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+            </div>
+
+            <div class="field">
+              <p class="field-error" id="location-error" hidden></p>
+              <label for="location">4. What is your current location (City and State)? <span class="required-marker" aria-hidden="true">*</span></label>
+              <input type="text" id="location" name="location" required>
+            </div>
+
+            <div class="field" id="age18OrOlder-fieldset" role="radiogroup" aria-labelledby="age18OrOlder-label">
+              <p class="field-error" id="age18OrOlder-error" hidden></p>
+              <p class="group-label" id="age18OrOlder-label">5. Are you 18 years or older? <span class="required-marker" aria-hidden="true">*</span></p>
+              <div class="choice-list">
+                <label class="choice">
+                  <input type="radio" name="age18OrOlder" value="Yes" required>
+                  Yes
+                </label>
+                <label class="choice">
+                  <input type="radio" name="age18OrOlder" value="No" required>
+                  No
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <p class="field-error" id="highestEducation-error" hidden></p>
+              <label for="highestEducation">6. What is your highest completed educational qualification? <span class="required-marker" aria-hidden="true">*</span></label>
+              <select id="highestEducation" name="highestEducation" required>
+                <option value="">Select an option</option>
+                <option value="SSCE/NECO/NABTEB">SSCE/NECO/NABTEB</option>
+                <option value="NCE/OND">NCE/OND</option>
+                <option value="HND">HND</option>
+                <option value="Bachelor's degree">Bachelor's degree</option>
+                <option value="Postgraduate">Postgraduate</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <h3 class="form-section-heading">About You</h3>
+
+            <div class="field">
+              <p class="field-error" id="currentStatus-error" hidden></p>
+              <label for="currentStatus">7. Which best describes your current status? <span class="required-marker" aria-hidden="true">*</span></label>
+              <select id="currentStatus" name="currentStatus" required>
+                <option value="">Select an option</option>
+                <option value="NYSC corps member">NYSC corps member</option>
+                <option value="Student">Student</option>
+                <option value="Recent graduate">Recent graduate</option>
+                <option value="Employed">Employed</option>
+                <option value="Self-employed">Self-employed</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field" id="previousExperience-fieldset" role="radiogroup" aria-labelledby="previousExperience-label">
+              <p class="field-error" id="previousExperience-error" hidden></p>
+              <p class="group-label" id="previousExperience-label">8. Do you have previous experience or exposure to disability inclusion, caregiving, education or community service? <span class="required-marker" aria-hidden="true">*</span></p>
+              <div class="choice-list">
+                <label class="choice">
+                  <input type="radio" name="previousExperience" value="Professional work" required>
+                  Professional work
+                </label>
+                <label class="choice">
+                  <input type="radio" name="previousExperience" value="Volunteering/community work" required>
+                  Volunteering/community work
+                </label>
+                <label class="choice">
+                  <input type="radio" name="previousExperience" value="Personal experience" required>
+                  Personal experience
+                </label>
+                <label class="choice">
+                  <input type="radio" name="previousExperience" value="No, but interested in learning" required>
+                  No, but interested in learning
+                </label>
+              </div>
+            </div>
+
+            <h3 class="form-section-heading">Interest and Commitment</h3>
+
+            <div class="field">
+              <p class="field-error" id="whyInterested-error" hidden></p>
+              <label for="whyInterested">9. Why are you interested in participating in the Project Thrive Inclusion Support Skills Training? (Short response) <span class="required-marker" aria-hidden="true">*</span></label>
+              <textarea id="whyInterested" name="whyInterested" rows="4" required></textarea>
+            </div>
+
+            <div class="field">
+              <p class="field-error" id="scenarioResponse-error" hidden></p>
+              <label for="scenarioResponse">10. A learner with a disability prefers to complete a task independently rather than receive your assistance. How would you respond? (Short response) <span class="required-marker" aria-hidden="true">*</span></label>
+              <textarea id="scenarioResponse" name="scenarioResponse" rows="4" required></textarea>
+            </div>
+
+            <div class="field" id="commitTraining-fieldset" role="radiogroup" aria-labelledby="commitTraining-label">
+              <p class="field-error" id="commitTraining-error" hidden></p>
+              <p class="group-label" id="commitTraining-label">11. Can you commit to the full one-month virtual training, including classes, learning activities and assessments? <span class="required-marker" aria-hidden="true">*</span></p>
+              <div class="choice-list">
+                <label class="choice">
+                  <input type="radio" name="commitTraining" value="Yes" required>
+                  Yes
+                </label>
+                <label class="choice">
+                  <input type="radio" name="commitTraining" value="No" required>
+                  No
+                </label>
+              </div>
+            </div>
+
+            <div class="field" id="deviceInternetAccess-fieldset" role="radiogroup" aria-labelledby="deviceInternetAccess-label">
+              <p class="field-error" id="deviceInternetAccess-error" hidden></p>
+              <p class="group-label" id="deviceInternetAccess-label">12. Do you have access to a smartphone or computer and internet connection for the virtual training? <span class="required-marker" aria-hidden="true">*</span></p>
+              <div class="choice-list">
+                <label class="choice">
+                  <input type="radio" name="deviceInternetAccess" value="Reliable access" required>
+                  Reliable access
+                </label>
+                <label class="choice">
+                  <input type="radio" name="deviceInternetAccess" value="Access, but limited data/connectivity" required>
+                  Access, but limited data/connectivity
+                </label>
+                <label class="choice">
+                  <input type="radio" name="deviceInternetAccess" value="Unreliable internet" required>
+                  Unreliable internet
+                </label>
+                <label class="choice">
+                  <input type="radio" name="deviceInternetAccess" value="No reliable access" required>
+                  No reliable access
+                </label>
+              </div>
+            </div>
+
+            <h3 class="form-section-heading">Programme Availability</h3>
+
+            <div class="field" id="assessmentGraduationAvailability-fieldset" role="radiogroup" aria-labelledby="assessmentGraduationAvailability-label">
+              <p class="field-error" id="assessmentGraduationAvailability-error" hidden></p>
+              <p class="group-label" id="assessmentGraduationAvailability-label">13. If an in-person assessment and/or graduation is scheduled, would you be available to attend? <span class="required-marker" aria-hidden="true">*</span></p>
+              <div class="choice-list">
+                <label class="choice">
+                  <input type="radio" name="assessmentGraduationAvailability" value="Yes" required>
+                  Yes
+                </label>
+                <label class="choice">
+                  <input type="radio" name="assessmentGraduationAvailability" value="No" required>
+                  No
+                </label>
+                <label class="choice">
+                  <input type="radio" name="assessmentGraduationAvailability" value="Need date/location first" required>
+                  Need date/location first
+                </label>
+              </div>
+            </div>
+
+            <div class="field" id="placementConsideration-fieldset" role="radiogroup" aria-labelledby="placementConsideration-label">
+              <p class="field-error" id="placementConsideration-error" hidden></p>
+              <p class="group-label" id="placementConsideration-label">14. Would you like to be considered for the two-month practical placement after the training? <span class="required-marker" aria-hidden="true">*</span></p>
+              <div class="choice-list">
+                <label class="choice">
+                  <input type="radio" name="placementConsideration" value="Yes" required>
+                  Yes
+                </label>
+                <label class="choice">
+                  <input type="radio" name="placementConsideration" value="No" required>
+                  No
+                </label>
+                <label class="choice">
+                  <input type="radio" name="placementConsideration" value="Would like more information" required>
+                  Would like more information
+                </label>
+              </div>
+            </div>
+
+            <div class="field" id="placementAvailability-fieldset" role="radiogroup" aria-labelledby="placementAvailability-label">
+              <p class="field-error" id="placementAvailability-error" hidden></p>
+              <p class="group-label" id="placementAvailability-label">15. If selected, would you be available for the full two-month practical placement? <span class="required-marker" aria-hidden="true">*</span></p>
+              <div class="choice-list">
+                <label class="choice">
+                  <input type="radio" name="placementAvailability" value="Yes" required>
+                  Yes
+                </label>
+                <label class="choice">
+                  <input type="radio" name="placementAvailability" value="No" required>
+                  No
+                </label>
+                <label class="choice">
+                  <input type="radio" name="placementAvailability" value="Need schedule/location first" required>
+                  Need schedule/location first
+                </label>
+                <label class="choice">
+                  <input type="radio" name="placementAvailability" value="Not applying for placement" required>
+                  Not applying for placement
+                </label>
+              </div>
+            </div>
+
+            <h3 class="form-section-heading">Declaration</h3>
+
+            <div class="field consent">
+              <p class="field-error" id="declaration-error" hidden></p>
+              <div class="choice">
+                <input type="checkbox" id="declaration" name="declaration" value="Yes" required>
+                <label for="declaration">
+                  I confirm that the information provided is accurate and understand
+                  that practical placement selection is a separate process based on
+                  performance, suitability and availability.
+                  <span class="required-marker" aria-hidden="true">*</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn--primary" type="submit" id="submit-button">
+                <span class="btn__spinner" id="submit-spinner" aria-hidden="true" hidden></span>
+                <span id="submit-label">Submit Application</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div>
+          <h2>Project Thrive</h2>
+          <p>Care as an Infrastructure for Independence — a one-month virtual training on supporting persons with disabilities.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="apply.html" aria-current="page">Apply</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="site-footer__bottom">
+        <p>&copy; 2026 Project Thrive. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/form.js"></script>
+</body>
+</html>
