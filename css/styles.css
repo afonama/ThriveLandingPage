@@ -1,7 +1,7 @@
 /* ==========================================================================
    Project Thrive — shared styles
    Blue & white theme. Mobile-first. WCAG 2.2 AA target.
-   The flyer's own colours are untouched: flyer.jpeg is shown exactly as-is.
+   The flyer's own colours are untouched: images/Thrive2.PNG is shown exactly as-is.
    ========================================================================== */
 
 :root {
@@ -545,10 +545,12 @@ a:hover {
 }
 
 /* ----------------------------------------------------------------- Flyer */
-/* The flyer is displayed uncropped: natural aspect ratio, full width. */
+/* The flyer (images/Thrive2.PNG, landscape 1536x1024) is displayed
+   uncropped at its natural 3:2 ratio. It is wide so the flyer's text
+   stays readable; on small screens it simply fills the container width. */
 
 .flyer {
-  max-width: 44rem;
+  max-width: 64rem;
   margin: 0 auto;
   text-align: center;
 }
@@ -557,6 +559,7 @@ a:hover {
   display: block;
   width: 100%;
   height: auto; /* uncropped — never crop or stretch the flyer */
+  aspect-ratio: 1536 / 1024; /* reserve the correct space before load (no layout shift) */
   margin-inline: auto;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);

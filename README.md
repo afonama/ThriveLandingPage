@@ -20,7 +20,6 @@ output is committed so the site can be deployed as static files.
 ```
 .
 ├── index.html  about.html  apply.html   ← pages
-├── flyer.jpeg                                          ← YOUR flyer (see below)
 ├── config.js          ← runtime config: paste the Sheets URL here (no rebuild)
 ├── css/styles.css     ← shared blue/white theme (CSS variables)
 ├── src/               ← TypeScript sources
@@ -28,7 +27,7 @@ output is committed so the site can be deployed as static files.
 │   ├── main.ts        ← nav, scroll reveal, accordion, flyer fallback
 │   └── form.ts        ← validation + submission
 ├── js/                ← compiled JavaScript (committed — do not edit by hand)
-├── images/            ← the home-page Gallery photo lives here
+├── images/            ← programme flyer (Thrive2.PNG) + home-page Gallery photos
 ├── Code.gs            ← Google Apps Script backend (paste into Apps Script)
 ├── package.json  tsconfig.json
 └── README.md
@@ -60,9 +59,14 @@ in `src/`** and commit the updated `js/`.
 
 ### Adding your images
 
-- **Flyer:** save your flyer as **`flyer.jpeg`** in the project root (next to
-  `index.html`). It is displayed uncropped, exactly as supplied. Until the
-  file is added, the home page shows a friendly "coming soon" panel instead
+- **Flyer:** the programme flyer is **`images/Thrive2.PNG`** (landscape,
+  1536×1024), referenced from `index.html`. It is displayed uncropped at its
+  natural 3:2 ratio, sized by the `width`/`height` attributes and the
+  `.flyer` rules in `css/styles.css`. To swap it, drop a new file in
+  `images/`, update the `src` in `index.html` (exact file-name case matters
+  on case-sensitive static hosts), and keep `width`/`height` and the CSS
+  `aspect-ratio` matched to the new image's pixel dimensions. If the file
+  is missing, the home page shows a friendly "coming soon" panel instead
   of a broken image.
 - **Gallery photos:** the home page **Gallery** section shows the main
   photo (`images/WhatsApp Image 2026-12-26 at 10.23.13.jpeg`, captioned
@@ -169,7 +173,7 @@ sufficient colour contrast, and
 ## Deployment
 
 Upload the whole project folder (including the committed `js/`, `css/`,
-`config.js` and your `flyer.jpeg` / `images/`) to any static host
+`config.js` and `images/`, which contains the flyer) to any static host
 (Netlify, Vercel, GitHub Pages, your web server, …). No server-side code or
 build step is required at deploy time — just make sure `config.js` contains
 your real Sheets URL.
